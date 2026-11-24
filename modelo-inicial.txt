@@ -1,0 +1,314 @@
+Tarefa
+- código
+- título
+- descrição
+- estimativa de horas
+- concluída
+- data-limite
+- custo estimado
+- responsável
+
+Responsavel
+- matrícula
+- nome
+- ativo
+
+AplicacaoGestorTarefas
+- iniciar o programa
+- criar os objetos iniciais
+
+[F] codigo deve ser int porque contém algarismos.
+[V] codigo pode ser String porque é um identificador.
+[V] estimativaHoras pode ser int porque representa uma quantidade inteira.
+[V] concluida pode ser boolean porque possui os estados true e false.
+[F] String titulo cria automaticamente um limite de 100 caracteres.
+
+Decisão: os tipos foram escolhidos pelo significado das informações,
+e não apenas pela aparência do valor ou pelo formato usado em COBOL.
+
+Exercício 23 — Diferenciar um novo objeto de uma nova referência
+new Tarefa() cria um novo objeto.
+tarefaSelecionada = tarefaRevisarRequisitos copia a referência.
+As duas variáveis podem guardar referência para o mesmo objeto. A segunda linha não cria uma quarta tarefa.
+
+Exercício 27 — Explicar a organização do projeto
+Classe: AplicacaoGestorTarefas
+Pacote: br.com.curso.tarefas
+Responsabilidade: Módulo principal, inicia o programa e inicializa os objetos
+
+Classe: Tarefa
+Pacote: br.com.curso.tarefas.dominio
+Responsabilidade: Definir como serão as Tarefas 
+
+Classe: Responsavel
+Pacote: br.com.curso.tarefas.dominio
+Responsabilidade: Definir a estrutura do responsável e identificá-lo
+
+Nome completo de cada classe:
+br.com.curso.tarefas.AplicacaoGestorTarefas
+br.com.curso.tarefas.dominio.Tarefa
+br.com.curso.tarefas.dominio.Responsavel
+
+Exercício 28 — Conferência final do projeto completo.
+
+Estrutura
+    O projeto continua na pasta gestor-tarefas.
+    AplicacaoGestorTarefas.java está em src\br\com\curso\tarefas.
+    A pasta dominio existe dentro de src\br\com\curso\tarefas.
+    Tarefa.java está dentro de dominio.
+    Responsavel.java está dentro de dominio.
+    O arquivo modelo-inicial.txt está na raiz do projeto.
+
+Pacotes e imports
+    AplicacaoGestorTarefas declara package br.com.curso.tarefas;.
+    Tarefa declara package br.com.curso.tarefas.dominio;.
+    Responsavel declara package br.com.curso.tarefas.dominio;.
+    A aplicação importa Tarefa e Responsavel.
+    Tarefa importa BigDecimal e LocalDate.
+    Tarefa não precisa importar Responsavel, pois estão no mesmo pacote.
+
+Classes, atributos e tipos
+    Tarefa representa um conceito, não uma tarefa específica.
+    Responsavel representa um conceito separado.
+    Os atributos foram colocados na classe que melhor os representa.
+    Identificadores foram tratados como String.
+    A quantidade de horas foi representada por int.
+    A situação de conclusão foi representada por boolean.
+    A data-limite foi representada por LocalDate.
+    O custo estimado foi representado por BigDecimal.
+    Responsavel foi usado como tipo de um atributo de Tarefa.
+
+Objetos e referências
+    Um objeto Responsavel é criado no método main.
+    Três objetos Tarefa são criados com três chamadas a new Tarefa().
+    A variável tarefaSelecionada recebe uma referência já existente.
+    Você consegue explicar que tarefaSelecionada não cria uma quarta tarefa.
+
+Compilação e execução
+    Todos os arquivos compilam sem erro.
+    Os arquivos .class aparecem abaixo de out nos pacotes correspondentes.
+    O programa executa pelo terminal.
+    O programa executa pelo botão Run do VS Code.
+    A saída corresponde ao resultado esperado.
+
+Entrega
+
+Entregue a pasta inteira gestor-tarefas, contendo:
+
+gestor-tarefas/
+├── modelo-inicial.txt
+├── out/
+└── src/
+    └── br/
+        └── com/
+            └── curso/
+                └── tarefas/
+                    ├── AplicacaoGestorTarefas.java
+                    └── dominio/
+                        ├── Responsavel.java
+                        └── Tarefa.java
+
+
+Conferência final do Tópico 3
+
+Encapsulamento
+ Todos os atributos de Tarefa são private.
+ Todos os atributos de Responsavel são private.
+ A aplicação não acessa atributos diretamente.
+ Alterações acontecem por métodos que expressam uma intenção.
+ Não foram criados setters genéricos para conclusão ou horas realizadas.
+
+Métodos, parâmetros e retornos
+ Responsavel possui métodos de cadastro, consulta, ativação e desativação.
+ Tarefa possui métodos de cadastro, consulta e alteração de situação.
+ this é usado quando parâmetros e atributos têm o mesmo nome.
+ Métodos de ação usam void ou boolean conforme sua necessidade.
+ Métodos de consulta devolvem valores com return.
+ return não foi confundido com System.out.println.
+
+Condições e comparações
+ iniciar verifica as condições antes de alterar a tarefa.
+ registrarHoraTrabalhada impede operações inválidas.
+ A tarefa é concluída ao atingir a estimativa.
+ Códigos são comparados com equals.
+ Valores BigDecimal são comparados com compareTo.
+ if, else if, else, operadores lógicos e negação foram usados.
+
+Repetições
+ for registra uma quantidade conhecida de horas.
+ while repete enquanto a tarefa não está concluída.
+ do-while executa uma tentativa antes de testar a condição.
+ As condições das repetições são modificadas dentro do fluxo.
+ Nenhuma repetição fica infinita.
+
+Compilação e execução
+ Todos os arquivos compilam sem erros.
+ A aplicação executa pelo terminal.
+ A aplicação executa pelo VS Code.
+ A regra do responsável inativo é respeitada.
+ O resumo final mostra as três tarefas concluídas.
+ 
+
+Relacionamentos do Tópico 4
+
+ Tarefa tem um Responsavel.
+ GestorTarefas possui várias Tarefa.
+ TarefaComum é uma Tarefa.
+ TarefaUrgente é uma Tarefa.
+
+Hierarquia do Tópico 4
+
+Tarefa
+|- TarefaComum
+|- TarefaUrgente
+
+Comportamentos comuns:
+- cadastrar dados básicos
+- iniciar
+- registrar hora trabalhada
+- concluir
+- consultar código, título e situação
+
+Comportamentos que variam:
+- calcular prioridade
+- informar o tipo da tarefa 
+
+
+Exercício 70 — Executar o fluxo consolidado
+
+=== GESTOR DE TAREFAS ===
+Modelo orientado a objetos inicializado.
+
+- um novo responsável foi criado:
+Responsável: Marina Souza
+Matrícula: F12345
+Ativo: true
+
+- Três novas tarefas foram criadas
+  > Revisar requisitos
+  > Implementar a tela inicial
+  > Corrigir falha de validação
+
+Foram adicionadas tarefas ao Gestor!
+Quantidade de tarefas: 3
+TAR-001 - Revisar requisitos - tipo: COMUM - prioridade: 1 - situação: PENDENTE
+TAR-002 - Implementar a tela inicial - tipo: COMUM - prioridade: 1 - situação: PENDENTE
+TAR-003 - Corrigir falha de validação - tipo: URGENTE - prioridade: 3 - situação: PENDENTE
+
+Encontrada: Implementar a tela inicial
+Tarefa TAR-999 não encontrada.
+
+Lista de tarefas da Matrícula: F12345
+* Revisar requisitos
+* Implementar a tela inicial
+* Corrigir falha de validação
+
+Próxima tarefa: Corrigir falha de validação
+
+ > Início da tarefa Corrigir falha de validação
+
+Tarefa não iniciada: responsável inativo.
+
+ > Início da tarefa Corrigir falha de validação
+Tarefa iniciada.
+Hora registrada: 1
+
+CONCLUÍDA
+Início das tarefas pendentes!
+TAR-001 - Revisar requisitos - tipo: COMUM - prioridade: 1 - situação: EM ANDAMENTO
+TAR-002 - Implementar a tela inicial - tipo: COMUM - prioridade: 1 - situação: EM ANDAMENTO
+TAR-003 - Corrigir falha de validação - tipo: URGENTE - prioridade: 3 - situação: CONCLUÍDA
+
+ > Início da tarefa Implementar a tela inicial
+
+Tarefa não iniciada: responsável inativo.
+
+Implementar a tela inicial: 1 hora(s)
+Implementar a tela inicial: 2 hora(s)
+
+ > Início da tarefa Revisar requisitos
+
+Tentativa de início: 1
+Tentativa de início: 2
+Tentativa de início: 3
+Validação concluída.
+Operação escolhida: consultar tarefa.
+
+MEU Resumo final das atividades:
+Objetos criados:
+- um responsável: Marina Souza
+- tarefa: TAR-001 - Revisar requisitos
+- tarefa: TAR-002 - Implementar a tela inicial
+- tarefa: TAR-003 - Corrigir falha de validação
+
+=== RESUMO FINAL ===
+TAR-001 - Revisar requisitos - CONCLUÍDA
+TAR-002 - Implementar a tela inicial - CONCLUÍDA
+TAR-003 - Corrigir falha de validação - CONCLUÍDA
+
+As três tarefas são objetos distintos da classe Tarefa.
+
+
+Exercício 71 — Conferência final do projeto
+Relacionamentos
+ Tarefa possui uma referência para Responsavel.
+ GestorTarefas possui uma coleção de tarefas.
+ Os dados do responsável não foram copiados para vários atributos em Tarefa.
+ As classes colaboram por métodos públicos.
+Coleções
+ GestorTarefas importa List e ArrayList.
+ A coleção é private.
+ O tipo da coleção é List<Tarefa>.
+ Tarefas são adicionadas com um método do gestor.
+ A quantidade é consultada com size().
+ O percurso usa for aprimorado.
+ A busca retorna a tarefa encontrada ou null.
+ A aplicação verifica null antes de chamar métodos.
+Herança
+ Tarefa é abstrata.
+ TarefaComum usa extends Tarefa.
+ TarefaUrgente usa extends Tarefa.
+ O estado comum permanece em Tarefa.
+ O cadastro comum é reutilizado pelas subclasses.
+ TarefaUrgente acrescenta o motivo da urgência.
+ A hierarquia representa uma relação “é uma”.
+Polimorfismo
+ Tarefa declara operações que variam.
+ As subclasses usam @Override.
+ Tarefa comum devolve prioridade 1.
+ Tarefa urgente devolve prioridade 3.
+ Os dois tipos são adicionados a List<Tarefa>.
+ O gestor chama os mesmos métodos em todos os objetos.
+ Não existe uma grande cadeia de condições verificando o tipo.
+Interface opcional
+ Priorizavel foi criada somente se a seção foi estudada.
+ A interface declara calcularPrioridade.
+ Tarefa usa implements Priorizavel.
+ A interface não foi confundida com a classe abstrata.
+Compilação e execução
+ Todos os arquivos compilam.
+ Os .class aparecem nos pacotes corretos em out.
+ O programa executa pelo terminal.
+ O programa executa pelo VS Code.
+ A quantidade final é três.
+ A tarefa urgente é escolhida como maior prioridade.
+ Todas as tarefas pendentes são iniciadas.
+Entrega
+Entregue a pasta inteira:
+
+gestor-tarefas/
+├── modelo-inicial.txt
+├── out/
+└── src/
+    └── br/
+        └── com/
+            └── curso/
+                └── tarefas/
+                    ├── AplicacaoGestorTarefas.java
+                    └── dominio/
+                        ├── GestorTarefas.java
+                        ├── Priorizavel.java
+                        ├── Responsavel.java
+                        ├── Tarefa.java
+                        ├── TarefaComum.java
+                        └── TarefaUrgente.java
