@@ -312,3 +312,44 @@ gestor-tarefas/
                         ├── Tarefa.java
                         ├── TarefaComum.java
                         └── TarefaUrgente.java
+
+
+Git Básico - Turma B
+
+EXERCÍCIO 1 - Fundamentos e versionamento local
+
+Ao longo dos exercícios, você irá:
+. confirmar o Git e o Git Bash instalados no Windows;
+. configurar nome, e-mail e a branch inicial main;
+. transformar a pasta gestor-tarefas em um repositório com git init;
+. distinguir diretório de trabalho, área de preparação e repositório;
+. acompanhar o estado dos arquivos com git status;
+. preparar arquivos com git add e registrá-los com git commit;
+. escrever um .gitignore para que a pasta out/ não seja versionada;
+. consultar o histórico com git log e comparar alterações com git diff;
+. separar duas alterações no mesmo arquivo em dois commits;
+. terminar com um repositório limpo e pelo menos cinco commits descritivos.
+
+git --version                      # confirma a instalação
+git config --global user.name "Seu Nome"
+git config --global user.email "seu.email@exemplo.com"
+git init                           # cria o repositório na pasta atual
+git status                         # estado das áreas
+git add arquivo-ou-pasta           # prepara para o próximo commit
+git commit -m "Mensagem"           # registra o que está preparado
+git log --oneline                  # histórico resumido
+git diff                           # alterações ainda não preparadas
+git diff --staged                  # alterações preparadas
+git check-ignore -v caminho        # mostra qual regra ignora o caminho
+O ciclo básico do dia a dia é:
+editar → compilar/testar → git status → git diff → git add → git commit
+
+mcesars@21LAPBRM516LQ37 UCRT64 ~/Documents/gestor-tarefas (main)
+$ git log --oneline
+b2c8372 (HEAD -> main) Documenta como compilar e executar
+e37d1a8 Adiciona obterDataLimite em Tarefa
+0435df0 Adiciona obterDescricao em Tarefa
+15bd887 Adiciona codigo-fonte do gestor de tarefas
+023d744 Adiciona modelo inicial do gestor de tarefas
+c39f43a Adiciona .gitignore para arquivos gerados
+335efff Cria README do gestor de tarefas
