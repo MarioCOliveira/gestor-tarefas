@@ -40,6 +40,18 @@ public class GestorTarefas {
         return null;
     }
 
+    public int contarPendentes() {
+        int quantidade = 0;
+
+        for (Tarefa tarefa : tarefas) {
+            if (tarefa.estaPendente()) {
+                quantidade++;
+            }
+        }
+
+        return quantidade;
+    }
+
     public void exibirTarefasDoResponsavel(String matricula) {
         System.out.println("Lista de tarefas da Matrícula: " + matricula);
         for (Tarefa tarefa : tarefas) {
