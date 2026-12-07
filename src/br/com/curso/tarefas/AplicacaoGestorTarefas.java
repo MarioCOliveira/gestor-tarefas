@@ -136,6 +136,10 @@ public class AplicacaoGestorTarefas {
         System.out.println();
         System.out.println(tarefaSelecionada.obterSituacao());
 
+        System.out.println(
+                "Tarefas pendentes: " + gestor.contarPendentes()
+        );
+
         gestor.iniciarTarefasPendentes();
         System.out.println("Início das tarefas pendentes!");
         gestor.exibirResumo();
