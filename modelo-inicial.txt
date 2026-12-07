@@ -353,3 +353,95 @@ e37d1a8 Adiciona obterDataLimite em Tarefa
 023d744 Adiciona modelo inicial do gestor de tarefas
 c39f43a Adiciona .gitignore para arquivos gerados
 335efff Cria README do gestor de tarefas
+
+
+EXERCÍCIO 2 - GitHub, repositórios remotos e branches
+
+Comandos executados durante o exercício:
+mcesars@21LAPBRM516LQ37 UCRT64 ~/Documents/gestor-tarefas (main)
+$ ls -a
+./  ../  .git/  .gitignore  README.md  modelo-inicial.txt  out/  src/
+
+mcesars@21LAPBRM516LQ37 UCRT64 ~/Documents/gestor-tarefas (main)
+$ git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   modelo-inicial.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+mcesars@21LAPBRM516LQ37 UCRT64 ~/Documents/gestor-tarefas (main)
+$ git branch
+* main
+
+
+mcesars@21LAPBRM516LQ37 UCRT64 ~/Documents/gestor-tarefas (main)
+$ git remote -v
+
+mcesars@21LAPBRM516LQ37 UCRT64 ~/Documents/gestor-tarefas (main)
+$ git log -- oneline
+
+mcesars@21LAPBRM516LQ37 UCRT64 ~/Documents/gestor-tarefas (main)
+$ git log --oneline
+b2c8372 (HEAD -> main) Documenta como compilar e executar
+e37d1a8 Adiciona obterDataLimite em Tarefa
+0435df0 Adiciona obterDescricao em Tarefa
+15bd887 Adiciona codigo-fonte do gestor de tarefas
+023d744 Adiciona modelo inicial do gestor de tarefas
+c39f43a Adiciona .gitignore para arquivos gerados
+335efff Cria README do gestor de tarefas
+
+mcesars@21LAPBRM516LQ37 UCRT64 ~/Documents/gestor-tarefas (main)
+$
+
+------------------------------------------------------------
+
+mcesars@21LAPBRM516LQ37 UCRT64 ~/Documents/gestor-tarefas (main)
+$ git log --oneline --graph --all --decorate
+* e79ff52 (HEAD -> main, origin/feature/contar-pendentes, feature/contar-pendentes) Exibe tarefas pendentes na aplicacao
+* 6de1d67 Implementa contagem de tarefas pendentes
+* 280f007 (origin/main, origin/HEAD) Acrescenta autoria no README pelo GitHub
+* 147d792 Lista funcionalidades no README
+* e20132b Reorganiza README com descricao e instrucoes
+* 92cde36 Altera modelo-inicial com git
+* b2c8372 Documenta como compilar e executar
+* e37d1a8 Adiciona obterDataLimite em Tarefa
+* 0435df0 Adiciona obterDescricao em Tarefa
+* 15bd887 Adiciona codigo-fonte do gestor de tarefas
+* 023d744 Adiciona modelo inicial do gestor de tarefas
+* c39f43a Adiciona .gitignore para arquivos gerados
+* 335efff Cria README do gestor de tarefas
+
+mcesars@21LAPBRM516LQ37 UCRT64 ~/Documents/gestor-tarefas (main)
+$ git push
+Total 0 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/MarioCOliveira/gestor-tarefas.git
+   280f007..e79ff52  main -> main
+
+mcesars@21LAPBRM516LQ37 UCRT64 ~/Documents/gestor-tarefas (main)
+$
+
+-----------------------------------
+Final
+
+mcesars@21LAPBRM516LQ37 UCRT64 ~/Documents/gestor-tarefas (main)
+$ git status -sb
+## main...origin/main
+
+mcesars@21LAPBRM516LQ37 UCRT64 ~/Documents/gestor-tarefas (main)
+$ git log --oneline | wc -l
+19
+
+mcesars@21LAPBRM516LQ37 UCRT64 ~/Documents/gestor-tarefas (main)
+$ git log --oneline --merges
+fc9259e (HEAD -> main, origin/main, origin/HEAD) Resolve conflito na descricao do README
+592f6ea Integra contagem de tarefas concluidas
+
+mcesars@21LAPBRM516LQ37 UCRT64 ~/Documents/gestor-tarefas (main)
+$ git ls-remote --heads origin
+fc9259e351df5ce487b5d00bd9a712b38a7349f6        refs/heads/main
+
+mcesars@21LAPBRM516LQ37 UCRT64 ~/Documents/gestor-tarefas (main)
+$ 
